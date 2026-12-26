@@ -1,24 +1,26 @@
+const environment = require('../../config/environment')
+
 describe('Traversal page', () => {
   beforeEach(() => {
-    cy.visit('/commands/traversal')
+    cy.visit(environment.pages.traversal)
   })
 
   it('checks first and last breadcrumb items', () => {
-    cy.get('.traversal-breadcrumb li')
+    cy.get(environment.selectors.traversal.breadcrumbItems)
       .first()
-      .should('contain', 'Home')
+      .should('contain', environment.content.traversal.first)
 
-    cy.get('.traversal-breadcrumb li')
+    cy.get(environment.selectors.traversal.breadcrumbItems)
       .last()
-      .should('contain', 'Data')
+      .should('contain', environment.content.traversal.last)
   })
 
   it('checks the middle breadcrumb item', () => {
-    cy.get('.traversal-breadcrumb li')
-      .should('have.length', 3)
+    cy.get(environment.selectors.traversal.breadcrumbItems)
+      .should('have.length', environment.content.traversal.count)
 
-    cy.get('.traversal-breadcrumb li')
+    cy.get(environment.selectors.traversal.breadcrumbItems)
       .eq(1)
-      .should('contain', 'Library')
+      .should('contain', environment.content.traversal.middle)
   })
 })

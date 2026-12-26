@@ -1,14 +1,18 @@
+const environment = require('../../config/environment')
+
 describe('Kitchen Sink homepage', () => {
   beforeEach(() => {
-    cy.visit('/')
+    cy.visit(environment.pages.home)
   })
 
   it('loads and shows the main heading', () => {
-    cy.contains('Kitchen Sink').should('be.visible')
+    cy.contains(environment.content.home.heading).should('be.visible')
   })
 
   it('opens the Querying page when clicked', () => {
-    cy.get('.home-list').contains('Querying').click()
-    cy.url().should('include', '/commands/querying')
+    cy.get(environment.selectors.home.list)
+      .contains(environment.content.home.queryingLink)
+      .click()
+    cy.url().should('include', environment.pages.querying)
   })
 })

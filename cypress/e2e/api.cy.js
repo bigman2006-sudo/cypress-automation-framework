@@ -1,31 +1,32 @@
+const environment = require('../../config/environment')
+const api = environment.externalApi
+const postsUrl = `${api.baseUrl}${api.posts}`
+
 describe('API Testing', () => {
   it('GET - should return list of posts', () => {
-    cy.request('GET', 'https://jsonplaceholder.typicode.com/posts')
+    cy.request(api.methods.get, postsUrl)
       .then((response) => {
-        expect(response.status).to.eq(200)
-        expect(response.body).to.have.length(100)
+        expect(response.status).to.eq(api.status.ok)
+        expect(response.body).to.have.length(api.expectedPostCount)
         expect(response.body[0]).to.have.property('title')
       })
   })
 
   it('POST - should create a new post', () => {
-    cy.request('POST', 'https://jsonplaceholder.typicode.com/posts', {
-      title: 'My first API test',
-      body: 'Learning Cypress API',
-      userId: 1
-    }).then((response) => {
-      expect(response.status).to.eq(201)
-      expect(response.body.title).to.eq('My first API test')
-    })
+    cy.request(api.methods.post, postsUrl, api.newPost)
+      .then((response) => {
+        expect(response.status).to.eq(api.status.created)
+        expect(response.body.title).to.eq(api.newPost.title)
+      })
   })
 
   it('GET - negative, should return 404 for wrong id', () => {
     cy.request({
-      method: 'GET',
-      url: 'https://jsonplaceholder.typicode.com/posts/99999',
+      method: api.methods.get,
+      url: `${postsUrl}/${api.wrongPostId}`,
       failOnStatusCode: false
     }).then((response) => {
-      expect(response.status).to.eq(404)
+      expect(response.status).to.eq(api.status.notFound)
     })
   })
 })

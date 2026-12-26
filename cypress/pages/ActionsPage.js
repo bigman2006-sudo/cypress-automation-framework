@@ -1,33 +1,35 @@
+import environment from '../../config/environment'
+
 class ActionsPage {
   visit() {
-    cy.visit('/commands/actions')
+    cy.visit(environment.pages.actions)
   }
 
   typeEmail(email) {
-    cy.get('.action-email').type(email)
+    cy.get(environment.selectors.actions.email).type(email)
   }
 
   emailInput() {
-    return cy.get('.action-email')
+    return cy.get(environment.selectors.actions.email)
   }
 
   selectFruit(fruit) {
-    cy.get('.action-select').select(fruit)
+    cy.get(environment.selectors.actions.fruitSelect).select(fruit)
   }
 
   fruitDropdown() {
-    return cy.get('.action-select')
+    return cy.get(environment.selectors.actions.fruitSelect)
   }
 
   checkBoxes(values) {
-    return cy.get('.action-checkboxes [type="checkbox"]')
-      .not('[disabled]')
+    return cy.get(environment.selectors.actions.checkboxes)
+      .not(environment.selectors.actions.notDisabled)
       .check(values)
   }
 
   chooseRadio(value) {
-    return cy.get('.action-radios [type="radio"]')
-      .not('[disabled]')
+    return cy.get(environment.selectors.actions.radios)
+      .not(environment.selectors.actions.notDisabled)
       .check(value)
   }
 }
