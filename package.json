@@ -15,7 +15,8 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "cypress": "^16.7.0"
+    "cypress": "^16.7.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
   },
   "allowScripts": {
     "cypress@16.7.0": true
