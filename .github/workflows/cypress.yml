@@ -26,6 +26,14 @@ jobs:
           path: cypress/reports/html
           if-no-files-found: ignore
 
+      - name: Upload flaky tests
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: flaky-tests
+          path: cypress/reports/flaky-tests.json
+          if-no-files-found: ignore
+
       - name: Upload videos
         uses: actions/upload-artifact@v4
         if: always()
