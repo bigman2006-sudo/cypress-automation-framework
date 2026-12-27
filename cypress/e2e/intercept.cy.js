@@ -1,6 +1,6 @@
 const environment = require('../../config/environment')
 
-describe('Network Intercept', () => {
+describe('Network Intercept', { tags: ['@regression'] }, () => {
   it('waits for GET comment request after click', () => {
     cy.intercept(environment.api.method, environment.api.endpoints.comment).as('getComment')
 

@@ -1,6 +1,6 @@
 const environment = require('../../config/environment')
 
-describe('Traversal page', () => {
+describe('Traversal page', { tags: ['@regression'] }, () => {
   beforeEach(() => {
     cy.visit(environment.pages.traversal)
   })

@@ -1,7 +1,7 @@
 import actionsPage from '../pages/ActionsPage'
 import environment from '../../config/environment'
 
-describe('Actions page', () => {
+describe('Actions page', { tags: ['@regression'] }, () => {
   beforeEach(() => {
     actionsPage.visit()
   })

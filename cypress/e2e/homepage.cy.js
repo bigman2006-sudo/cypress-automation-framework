@@ -1,6 +1,6 @@
 const environment = require('../../config/environment')
 
-describe('Kitchen Sink homepage', () => {
+describe('Kitchen Sink homepage', { tags: ['@smoke', '@regression'] }, () => {
   beforeEach(() => {
     cy.visit(environment.pages.home)
   })

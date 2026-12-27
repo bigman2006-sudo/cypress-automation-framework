@@ -1,6 +1,6 @@
 const environment = require('../../config/environment')
 
-describe('Querying page', () => {
+describe('Querying page', { tags: ['@regression'] }, () => {
   beforeEach(() => {
     cy.visit(environment.pages.querying)
   })

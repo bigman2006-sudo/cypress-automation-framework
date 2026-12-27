@@ -2,7 +2,7 @@ const environment = require('../../config/environment')
 const api = environment.externalApi
 const postsUrl = `${api.baseUrl}${api.posts}`
 
-describe('API Testing', () => {
+describe('API Testing', { tags: ['@smoke', '@regression'] }, () => {
   it('GET - should return list of posts', () => {
     cy.request(api.methods.get, postsUrl)
       .then((response) => {
